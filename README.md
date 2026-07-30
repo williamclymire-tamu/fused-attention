@@ -1,6 +1,18 @@
-# Fused Attention CUDA Kernel
+# wikigpt-engine
 
-A from-scratch fused attention kernel with shared-memory tiling and online streaming softmax (FlashAttention-style), eliminating the N x N score-matrix materialization that naive attention requires.
+A from-scratch C++/CUDA inference engine for decoder-only transformers, built around a
+fused attention kernel with shared-memory tiling and online streaming softmax
+(FlashAttention-style) that eliminates the N x N score-matrix materialization naive
+attention requires.
+
+Serves a 7.42M-parameter GPT trained from scratch on WikiText-103 (46.1 validation
+perplexity) at **688 tok/s** on a Tesla T4, with no Python or PyTorch dependency at
+runtime.
+
+> **Training lives in [wikitext-gpt](https://github.com/williamclymire-tamu/wikitext-gpt)** —
+> model definition, training loop, tokenizer, and the weight exporter that feeds this
+> engine. The two repos are one project; start here for the systems work, there for the
+> modeling work.
 
 ## Results
 
